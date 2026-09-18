@@ -309,6 +309,7 @@ systemd.services.greetd.serviceConfig = {
 	discord
 	bruno
 	sqlite
+	keepassxc
   ];
 
   fonts.packages = with pkgs; [
