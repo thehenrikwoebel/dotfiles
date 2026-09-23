@@ -10,6 +10,7 @@
     profiles.default.userSettings = {
       "editor.formatOnSave" = true;
       "python.languageServer" = "Pylance";
+      "explorer.confirmDragAndDrop" = false;
     };
     profiles.default.extensions = with pkgs.vscode-extensions; [
 		ms-python.python
@@ -35,5 +36,21 @@
         eval "$(devenv print-dev-env)"
       }
     '';
+  };
+
+  programs.zen-browser = {
+	enable = true;
+	setAsDefaultBrowser = true;
+
+	profiles.default = {
+		isDefault = true;
+		extensions.packages = with pkgs.nur.repos.rycee.firefox-addons; [
+			ublock-origin
+			keepassxc-browser
+		];
+		settings = {
+			"extensions.autoDisableScopes" = 0;
+		};
+	};
   };
 }
