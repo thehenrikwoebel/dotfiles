@@ -60,6 +60,9 @@ systemd.services.greetd.serviceConfig = {
   # ssh agent 
   programs.ssh.startAgent = true;
 
+  # docker
+  virtualisation.docker.enable = true;
+
   # Set your time zone.
   time.timeZone = "Europe/Berlin";
 
@@ -199,7 +202,7 @@ systemd.services.greetd.serviceConfig = {
   users.users."henrik" = {
     isNormalUser = true;
     description = "Henrik Wöbel";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [ "networkmanager" "wheel" "docker" ];
     shell = pkgs.zsh;
     packages = with pkgs; [
       kdePackages.kate
@@ -310,6 +313,7 @@ systemd.services.greetd.serviceConfig = {
 	bruno
 	sqlite
 	keepassxc
+	mosquitto
   ];
 
   fonts.packages = with pkgs; [
