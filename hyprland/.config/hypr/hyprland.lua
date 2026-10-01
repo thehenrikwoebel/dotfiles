@@ -336,7 +336,7 @@ hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = tr
 hl.bind("Print", hl.dsp.exec_cmd("hyprshot -m region"))
 
 -- custom shortcuts
-hl.bind(mainMod .. " + f", hl.dsp.exec_cmd("zen-beta"))
+hl.bind(mainMod .. " + f", hl.dsp.exec_cmd("zen-twilight"))
 hl.bind(mainMod .. " + t", hl.dsp.exec_cmd("thunderbird"))
 hl.bind(mainMod .. " + o", hl.dsp.exec_cmd("spotify"))
 hl.bind(mainMod .. " + g", hl.dsp.exec_cmd("chromium"))

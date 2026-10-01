@@ -22,8 +22,33 @@
 		eamodio.gitlens
 		jnoortheen.nix-ide
 		vscodevim.vim
+		continue.continue
     ];
   };
+
+  home.file.".continue/config.yaml".text = ''
+    name: Local config
+    version: 1.0.0
+    schema: v1
+
+    models:
+      - name: Qwen2.5-Coder 14B
+        provider: ollama
+        model: qwen2.5-coder:14b
+        apiBase: http://localhost:11434
+        roles:
+          - chat
+          - edit
+          - apply
+
+      - name: Qwen2.5-Coder 1.5B (Autocomplete)
+        provider: ollama
+        model: qwen2.5-coder:1.5b-base
+        apiBase: http://localhost:11434
+        roles:
+          - autocomplete
+  '';
+
   programs.direnv = {
     enable = true;
     nix-direnv.enable = true;

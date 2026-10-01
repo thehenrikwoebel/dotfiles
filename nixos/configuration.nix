@@ -60,6 +60,22 @@ systemd.services.greetd.serviceConfig = {
   # ssh agent 
   programs.ssh.startAgent = true;
 
+  #ollama
+  systemd.services.ollama.serviceConfig.SupplementaryGroups = [ "render" "video" ];
+  services.ollama = {
+    enable = true;
+
+    package = pkgs.ollama-vulkan;
+
+    loadModels = [ "qwen2.5-coder:14b" "qwen2.5-coder:1.5b-base" ];
+
+    environmentVariables = {
+      OLLAMA_VULKAN = "1";
+      OLLAMA_IGPU_ENABLE = "1";
+      OLLAMA_CONTEXT_LENGTH = "8192";
+    };
+  };
+
   # docker
   virtualisation.docker.enable = true;
 
@@ -314,6 +330,8 @@ systemd.services.greetd.serviceConfig = {
 	sqlite
 	keepassxc
 	mosquitto
+	ollama-rocm
+	vulkan-tools
   ];
 
   fonts.packages = with pkgs; [
