@@ -67,7 +67,7 @@ systemd.services.greetd.serviceConfig = {
 
     package = pkgs.ollama-vulkan;
 
-    loadModels = [ "qwen2.5-coder:14b" "qwen2.5-coder:1.5b-base" ];
+    loadModels = [ "qwen2.5-coder:14b" "qwen2.5-coder:1.5b-base" "qwen3:14b" ];
 
     environmentVariables = {
       OLLAMA_VULKAN = "1";
@@ -332,6 +332,7 @@ systemd.services.greetd.serviceConfig = {
 	mosquitto
 	ollama-rocm
 	vulkan-tools
+	opencode
   ];
 
   fonts.packages = with pkgs; [

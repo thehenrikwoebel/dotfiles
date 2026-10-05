@@ -41,12 +41,44 @@
           - edit
           - apply
 
+      - name: Qwen3 14b
+        provider: ollama
+	model: qwen3:14b
+	apiBase: http://localhost:11434
+	roles:
+	  - chat
+	  - edit
+	  - apply
+
       - name: Qwen2.5-Coder 1.5B (Autocomplete)
         provider: ollama
         model: qwen2.5-coder:1.5b-base
         apiBase: http://localhost:11434
         roles:
           - autocomplete
+  '';
+
+  home.file.".config/opencode/opencode.json".text = ''
+    {
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (lokal)",
+      "options": {
+        "baseURL": "http://localhost:11434/v1"
+      },
+      "models": {
+        "qwen2.5-coder:14b": {
+          "name": "Qwen2.5 Coder 14B"
+        },
+	"qwen3:14b": {
+	 "name": "Qwen3 14B"
+	}
+      }
+    }
+  }
+}
   '';
 
   programs.direnv = {
