@@ -333,6 +333,7 @@ systemd.services.greetd.serviceConfig = {
 	ollama-rocm
 	vulkan-tools
 	opencode
+  cbonsai
   ];
 
   fonts.packages = with pkgs; [
