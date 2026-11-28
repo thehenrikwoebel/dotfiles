@@ -121,7 +121,7 @@ systemd.services.greetd.serviceConfig = {
     user = "henrik";
   };
   #generate apropos db
-  documentation.man.generateCaches = true;
+  documentation.man.cache.enable = true;
 
   # Shell
   programs.zsh = {
@@ -338,6 +338,7 @@ systemd.services.greetd.serviceConfig = {
   openssl
   gh
   raylib
+  jetbrains.idea # IntelliJ IDEA (unified, formerly idea-ultimate)
   ];
 
   fonts.packages = with pkgs; [
