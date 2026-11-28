@@ -224,8 +224,8 @@ hl.config({
 
 hl.config({
     input = {
-        kb_layout  = "de",
-        kb_variant = "",
+        kb_layout  = "us",
+        kb_variant = "intl",
         kb_model   = "",
         kb_options = "",
         kb_rules   = "",

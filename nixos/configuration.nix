@@ -146,27 +146,28 @@ systemd.services.greetd.serviceConfig = {
 
   # Configure keymap in X11
   services.xserver.xkb = {
-    layout = "de";
-    variant = "";
+    layout = "us";
+    variant = "intl";
   };
 
  services.keyd = {
   enable = true;
-  keyboards.default = {
-    ids = [ "*" ];
-    settings = {
-      "control+alt" = {
-        "7" = "G-7";
-        "8" = "G-8";
-        "9" = "G-9";
-        "0" = "G-0";
-        "q" = "G-q";
-	"minus" = "G-minus";
-        "rightbrace" = "G-rightbrace";
-      };
-    };
-  };
-}; 
+  # Ctrl+Alt -> AltGr mappings for the German layout, disabled since switching to us intl
+  # keyboards.default = {
+  #   ids = [ "*" ];
+  #   settings = {
+  #     "control+alt" = {
+  #       "7" = "G-7";
+  #       "8" = "G-8";
+  #       "9" = "G-9";
+  #       "0" = "G-0";
+  #       "q" = "G-q";
+  #       "minus" = "G-minus";
+  #       "rightbrace" = "G-rightbrace";
+  #     };
+  #   };
+  # };
+};
 
   services.keyd.keyboards.corsair-mouse = {
   ids = [ "1b7e:1b1c" ];
@@ -190,7 +191,7 @@ systemd.services.greetd.serviceConfig = {
   };
 
   # Configure console keymap
-  console.keyMap = "de";
+  console.useXkbConfig = true; # use xkb layout (us intl) in the tty too
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
@@ -334,6 +335,9 @@ systemd.services.greetd.serviceConfig = {
 	vulkan-tools
 	opencode
   cbonsai
+  openssl
+  gh
+  raylib
   ];
 
   fonts.packages = with pkgs; [

@@ -19,9 +19,17 @@
       inputs.home-manager.follows = "home-manager";
     };
     nur.url = "github:nix-community/NUR";
+    claude-code = {
+      url = "github:sadjow/claude-code-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    helium = {
+      url = "github:AlvaroParker/helium-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, zscroll-src, nmrs, zen-browser, home-manager, nur, ... }:
+  outputs = { self, nixpkgs, zscroll-src, nmrs, zen-browser, home-manager, nur, claude-code, helium, ... }:
     let
       system = "x86_64-linux";
 
@@ -41,6 +49,8 @@
             nixpkgs.config.allowUnfree = true;
             environment.systemPackages = [
               nmrs.packages.${system}.default
+              claude-code.packages.${system}.default
+              helium.packages.${system}.default
             ];
           }
         ];
