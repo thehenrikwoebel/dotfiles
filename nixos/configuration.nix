@@ -350,7 +350,7 @@ systemd.services.greetd.serviceConfig = {
   nix.gc = {
 	automatic = true;
 	dates = "weekly";
-	options = "--delete-older-than-30d";
+	options = "--delete-older-than 30d";
   };
 
   # Git
