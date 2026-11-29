@@ -254,7 +254,6 @@ systemd.services.greetd.serviceConfig = {
 	dunst
 	rofi
 	awww
-	hyprpaper
 	hyprlock
 	hypridle
 	wlogout

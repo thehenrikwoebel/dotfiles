@@ -47,7 +47,7 @@ local menu        = "rofi -show drun"
 --
  hl.on("hyprland.start", function () 
    hl.exec_cmd("nm-applet")
-   hl.exec_cmd("waybar & hyprpaper")
+   hl.exec_cmd("waybar & awww-daemon")
    hl.exec_cmd("playerctld daemon")
    hl.exec_cmd("systemctl --user enable --now hypridle.service")
    hl.exec_cmd("wl-paste --type text --watch cliphist store")
@@ -275,6 +275,7 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("exec kitty -e yazi"))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu -config ~/.config/rofi/config.rasi | cliphist decode | wl-copy && wtype -M ctrl -M shift -k v -m shift -m ctrl"))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("~/.config/hypr/scripts/display-menu.sh"))
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("~/.config/hypr/scripts/wallpaper-menu.sh"))
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.fullscreen())
 --hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit"))    -- dwindle only
