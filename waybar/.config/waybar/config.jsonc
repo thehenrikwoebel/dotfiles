@@ -9,10 +9,42 @@
     "power-profiles-daemon",
     "bluetooth",
     "network",
-    "cpu",
     "memory",
     "custom/menu"
   ],
+  "hyprland/workspaces": {
+    "format": "{name}{windows}",
+    "format-window-separator": "",
+    "window-rewrite-default": " ",
+    "window-rewrite": {
+      "class<(kitty|.*ghostty.*)> title<.*nvim.*>": " ",
+      "class<(kitty|.*ghostty.*)> title<.*[Yy]azi.*>": " 󰉋",
+      "class<(kitty|.*ghostty.*)> title<.*[bh]top.*>": " ",
+      "class<(kitty|.*ghostty.*)> title<.*bluetui.*>": " ",
+      "class<(kitty|.*ghostty.*)> title<.*lazydocker.*>": " ",
+      "class<(kitty|.*ghostty.*)> title<.*opencode.*>": " 󰚩",
+      "class<(kitty|.*ghostty.*)>": " ",
+      "class<.*dolphin.*>": " 󰉋",
+      "class<zen.*>": " ",
+      "class<firefox>": " ",
+      "class<chrom.*>": " ",
+      "class<[Ss]potify>": " ",
+      "class<.*thunderbird.*>": " ",
+      "class<libreoffice.*>": " 󰈙",
+      "class<jetbrains-.*>": " ",
+      "class<[Cc]ode.*>": " 󰨞",
+      "class<[Dd]iscord>": " ",
+      "class<steam.*>": " ",
+      "class<.*[Kk]ee[Pp]ass.*>": " ",
+      "class<.*[Gg]eo[Gg]ebra.*>": " 󰍘",
+      "class<.*[Rr]em[Nn]ote.*>": " 󰧑",
+      "class<[Bb]runo>": " 󱂛",
+      "class<.*systemsettings.*>": " ",
+      "class<org\\.kde\\.ark>": " ",
+      "class<.*nmrs.*>": " ",
+      "class<.*pavucontrol.*>": " "
+    }
+  },
   "hyprland/window": {
     "max-length": 50
   },
@@ -29,7 +61,7 @@
   },
   "battery": {
     "interval": 60,
-    "format": "{capacity}% {icon}",
+    "format": "{icon} {capacity}%",
     "format-icons": {
       "default": [
         "󰂎",
@@ -72,12 +104,6 @@
     "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
     "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
     "on-click": "exec kitty --title=bluetui -e bluetui"
-  },
-  "cpu": {
-    "interval": 10,
-    "format": " {}%",
-    "max-length": 10,
-    "on-click": "exec kitty --title=btop -e btop"
   },
   "memory": {
     "interval": 30,

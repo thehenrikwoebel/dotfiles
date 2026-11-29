@@ -21,7 +21,6 @@ window#waybar {
 }
 
 .modules-right, .modules-left, .modules-center {
-  background-color: @dark-9;
   border-radius: 10px;
   padding: 0px 7px;
   margin-top: 3px;
@@ -29,17 +28,27 @@ window#waybar {
 
 .modules-left {
   margin-left: 10px;
+  padding-left: 0px;
 }
 
 .modules-right {
   margin-right: 10px;
+  padding-right: 0px;
+}
+
+#workspaces {
+  border-radius: 20px;
+  padding: 0px 4px;
+  background: @dark-9;
+  margin: 5px 20px 5px 0px;
+  border: 2px solid transparent;
 }
 
 #workspaces button {
-  padding: 3px;
-  margin: 7px 0px 7px 7px;
+  padding: 0px 6px;
+  margin: 4px 2px;
   background: transparent;
-  border-radius: 2px;
+  border-radius: 20px;
   color: white;
 }
 
@@ -49,27 +58,28 @@ window#waybar {
   font-weight: 700;
 }
 
+#clock,
 #submap,
 #battery,
 #bluetooth,
 #network,
-#cpu,
 #memory,
 #custom-menu,
 #power-profiles-daemon, 
 #volume {
-  border-radius: 8px;
-  padding: 5px 6px;
-  background: @dark-8;
-  margin: 5px 10px 5px 0px;
+  border-radius: 20px;
+  padding: 5px 10px;
+  background: @dark-9;
+  margin: 5px 20px 5px 0px;
   border: 2px solid transparent;
 }
 
+#clock:hover,
+#workspaces:hover,
 #battery:hover,
 #submap:hover,
 #bluetooth:hover,
 #network:hover,
-#cpu:hover,
 #memory:hover,
 #custom-menu:hover,
 #volume:hover {
@@ -100,9 +110,12 @@ window#waybar {
     border-color: @green;
 }
 
-#battery {
-    padding-left: 0;
-    margin-left: 0;
+#clock {
+  margin: 5px 0px;
+}
+
+#custom-menu {
+  margin-right: 0px;
 }
 
 #submap,

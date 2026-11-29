@@ -92,7 +92,7 @@ hl.env("HYPRCURSOR_SIZE", "24")
 hl.config({
     general = {
         gaps_in  = 3,
-        gaps_out = 10,
+        gaps_out = { top = 3, right = 10, bottom = 10, left = 10 },
 
         border_size = 2,
 
