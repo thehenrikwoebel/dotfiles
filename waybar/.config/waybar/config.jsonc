@@ -23,7 +23,7 @@
       "class<(kitty|.*ghostty.*)> title<.*bluetui.*>": "<span color='#89b4fa'> </span>",
       "class<(kitty|.*ghostty.*)> title<.*lazydocker.*>": "<span color='#74c7ec'> </span>",
       "class<(kitty|.*ghostty.*)> title<.*opencode.*>": "<span color='#cdd6f4'> 󰚩</span>",
-      "class<(kitty|.*ghostty.*)> title<(✳|◐|◓|◑|◒|⠂|⠐) .*>": "<span color='#d97757'> 󰛄</span>",
+      "class<(kitty|.*ghostty.*)> title<claude( .*)?>": "<span color='#d97757'> 󰛄</span>",
       "class<(kitty|.*ghostty.*)>": " ",
       "class<.*dolphin.*>": "<span color='#f9e2af'> 󰉋</span>",
       "class<zen.*>": "<span color='#ff7139'> </span>",

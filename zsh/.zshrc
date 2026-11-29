@@ -1,3 +1,6 @@
+# Keep the window title at the running command so waybar can show the Claude icon
+export CLAUDE_CODE_DISABLE_TERMINAL_TITLE=1
+
 alias ls="eza --color=auto --icons=auto"
 alias ll="eza --color=auto --icons=auto -lah"
 alias home-build="nix run home-manager/master -- switch --flake ~/dotfiles/nixos#henrik -b backup"
