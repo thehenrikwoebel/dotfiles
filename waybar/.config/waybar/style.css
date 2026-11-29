@@ -49,13 +49,23 @@ window#waybar {
   margin: 4px 2px;
   background: transparent;
   border-radius: 20px;
+  border: 2px solid transparent;
   color: white;
+  transition: background-color 150ms ease, border-color 150ms ease;
 }
 
 #workspaces button.active {
-  background: @highlight;
-  color: black;
+  background: @dark-8;
+  border-color: @highlight;
+  color: @highlight;
   font-weight: 700;
+}
+
+#workspaces button:hover {
+  background: @dark-7;
+  background-image: none;
+  box-shadow: none;
+  border-color: @highlight;
 }
 
 #clock,
@@ -70,20 +80,34 @@ window#waybar {
   border-radius: 20px;
   padding: 5px 10px;
   background: @dark-9;
-  margin: 5px 20px 5px 0px;
+  margin: 5px 8px 5px 0px;
   border: 2px solid transparent;
+  transition: background-color 150ms ease, border-color 150ms ease;
 }
 
 #clock:hover,
-#workspaces:hover,
 #battery:hover,
 #submap:hover,
 #bluetooth:hover,
 #network:hover,
 #memory:hover,
 #custom-menu:hover,
+box:hover > #custom-menu,
 #volume:hover {
   border-color: @highlight;
+}
+
+#clock:hover,
+#battery:hover,
+#submap:hover,
+#bluetooth:hover,
+#network:hover,
+#memory:hover,
+#custom-menu:hover,
+box:hover > #custom-menu,
+#power-profiles-daemon:hover,
+#volume:hover {
+  background-color: @dark-7;
 }
 
 #battery.warning {
@@ -102,12 +126,15 @@ window#waybar {
 
 #power-profiles-daemon.performance {
     border-color: @red;
+    color: @red;
 }
 #power-profiles-daemon.balanced {
     border-color: @yellow;
+    color: @yellow;
 }
 #power-profiles-daemon.power-saver {
     border-color: @green;
+    color: @green;
 }
 
 #clock {

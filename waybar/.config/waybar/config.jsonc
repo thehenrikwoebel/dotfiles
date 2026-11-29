@@ -17,32 +17,34 @@
     "format-window-separator": "",
     "window-rewrite-default": " ",
     "window-rewrite": {
-      "class<(kitty|.*ghostty.*)> title<.*nvim.*>": " ",
-      "class<(kitty|.*ghostty.*)> title<.*[Yy]azi.*>": " 󰉋",
-      "class<(kitty|.*ghostty.*)> title<.*[bh]top.*>": " ",
-      "class<(kitty|.*ghostty.*)> title<.*bluetui.*>": " ",
-      "class<(kitty|.*ghostty.*)> title<.*lazydocker.*>": " ",
-      "class<(kitty|.*ghostty.*)> title<.*opencode.*>": " 󰚩",
+      "class<(kitty|.*ghostty.*)> title<.*nvim.*>": "<span color='#a6e3a1'> </span>",
+      "class<(kitty|.*ghostty.*)> title<.*[Yy]azi.*>": "<span color='#f9e2af'> 󰉋</span>",
+      "class<(kitty|.*ghostty.*)> title<.*[bh]top.*>": "<span color='#fab387'> </span>",
+      "class<(kitty|.*ghostty.*)> title<.*bluetui.*>": "<span color='#89b4fa'> </span>",
+      "class<(kitty|.*ghostty.*)> title<.*lazydocker.*>": "<span color='#74c7ec'> </span>",
+      "class<(kitty|.*ghostty.*)> title<.*opencode.*>": "<span color='#cdd6f4'> 󰚩</span>",
+      "class<(kitty|.*ghostty.*)> title<(✳|◐|◓|◑|◒|⠂|⠐) .*>": "<span color='#d97757'> 󰛄</span>",
       "class<(kitty|.*ghostty.*)>": " ",
-      "class<.*dolphin.*>": " 󰉋",
-      "class<zen.*>": " ",
-      "class<firefox>": " ",
-      "class<chrom.*>": " ",
-      "class<[Ss]potify>": " ",
-      "class<.*thunderbird.*>": " ",
-      "class<libreoffice.*>": " 󰈙",
-      "class<jetbrains-.*>": " ",
-      "class<[Cc]ode.*>": " 󰨞",
-      "class<[Dd]iscord>": " ",
-      "class<steam.*>": " ",
-      "class<.*[Kk]ee[Pp]ass.*>": " ",
-      "class<.*[Gg]eo[Gg]ebra.*>": " 󰍘",
-      "class<.*[Rr]em[Nn]ote.*>": " 󰧑",
-      "class<[Bb]runo>": " 󱂛",
-      "class<.*systemsettings.*>": " ",
-      "class<org\\.kde\\.ark>": " ",
-      "class<.*nmrs.*>": " ",
-      "class<.*pavucontrol.*>": " "
+      "class<.*dolphin.*>": "<span color='#f9e2af'> 󰉋</span>",
+      "class<zen.*>": "<span color='#ff7139'> </span>",
+      "class<firefox>": "<span color='#ff7139'> </span>",
+      "class<chrom.*>": "<span color='#89b4fa'> </span>",
+      "class<[Hh]elium.*>": "<span color='#89b4fa'> </span>",
+      "class<[Ss]potify>": "<span color='#1db954'> </span>",
+      "class<.*thunderbird.*>": "<span color='#89b4fa'> </span>",
+      "class<libreoffice.*>": "<span color='#a6e3a1'> 󰈙</span>",
+      "class<jetbrains-.*>": "<span color='#ff318c'> </span>",
+      "class<[Cc]ode.*>": "<span color='#3ea8ff'> 󰨞</span>",
+      "class<[Dd]iscord>": "<span color='#7289da'> </span>",
+      "class<steam.*>": "<span color='#66c0f4'> </span>",
+      "class<.*[Kk]ee[Pp]ass.*>": "<span color='#6cac4d'> </span>",
+      "class<.*[Gg]eo[Gg]ebra.*>": "<span color='#9999ff'> 󰍘</span>",
+      "class<.*[Rr]em[Nn]ote.*>": "<span color='#b4befe'> 󰧑</span>",
+      "class<[Bb]runo>": "<span color='#f4aa41'> 󱂛</span>",
+      "class<.*systemsettings.*>": "<span color='#bac2de'> </span>",
+      "class<org\\.kde\\.ark>": "<span color='#f9e2af'> </span>",
+      "class<.*nmrs.*>": "<span color='#75f1fa'> </span>",
+      "class<.*pavucontrol.*>": "<span color='#cba6f7'> </span>"
     }
   },
   "hyprland/window": {
@@ -61,7 +63,10 @@
   },
   "battery": {
     "interval": 60,
-    "format": "{icon} {capacity}%",
+    "format": "<span color='#a6e3a1'>{icon}</span> {capacity}%",
+    "format-charging": "<span color='#75f1fa'>{icon}</span> {capacity}%",
+    "format-warning": "<span color='#f9e2af'>{icon}</span> {capacity}%",
+    "format-critical": "<span color='#f38ba8'>{icon}</span> {capacity}%",
     "format-icons": {
       "default": [
         "󰂎",
@@ -97,9 +102,9 @@
     "on-click": "~/.config/waybar/custom_modules/toggle-power-profile.sh"
   },
   "bluetooth": {
-    "format": "",
+    "format": "<span color='#89b4fa'></span>",
     "format-disabled": "", // an empty format will hide the module
-    "format-connected": " {num_connections}",
+    "format-connected": "<span color='#89b4fa'></span> {num_connections}",
     "tooltip-format": "{controller_alias}\t{controller_address}",
     "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
     "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
@@ -107,15 +112,15 @@
   },
   "memory": {
     "interval": 30,
-    "format": " {percentage}%",
+    "format": "<span color='#cba6f7'></span> {percentage}%",
     "tooltip-format": "{used:0.1f}G/{total:0.1f}G used",
     "on-click": "exec kitty --title=htop -e htop"
   },
   "network": {
-    "format": "",
-    "format-wifi": "",
-    "format-ethernet": "",
-    "format-disconnected": "󰤭", //An empty format will hide the module.
+    "format": "<span color='#75f1fa'></span>",
+    "format-wifi": "<span color='#75f1fa'></span>",
+    "format-ethernet": "<span color='#75f1fa'></span>",
+    "format-disconnected": "<span color='#f38ba8'>󰤭</span>", //An empty format will hide the module.
     "tooltip-format": "{ifname} via {gwaddr} 󰊗",
     "tooltip-format-wifi": "{essid} ({signalStrength}%) ",
     "tooltip-format-ethernet": "{ifname} ",
@@ -134,8 +139,8 @@
     "on-click": "exec chromium --app=https://calendar.google.com"
   },
   "pulseaudio": {
-    "format": "{icon}",
-    "format-muted": "",
+    "format": "<span color='#f9e2af'>{icon}</span>",
+    "format-muted": "<span color='#f38ba8'></span>",
     "format-icons": {
       "default": ["", ""]
     },
@@ -179,7 +184,7 @@
       "tooltip": false
     },
     "custom/menu": {
-	"format": "",
+	"format": "<span color='#f38ba8'></span>",
 	"on-click": "wlogout --buttons-per-row 2",
 	"tooltip": true,
 	"tooltip-format": "Menu"
