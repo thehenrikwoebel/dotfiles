@@ -229,6 +229,11 @@ systemd.services.greetd.serviceConfig = {
   # Install firefox.
   programs.firefox.enable = true;
 
+  programs.localsend = {
+    enable = true;
+    openFirewall = true;
+  };
+
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
@@ -339,6 +344,8 @@ systemd.services.greetd.serviceConfig = {
   gh
   raylib
   jetbrains.idea # IntelliJ IDEA (unified, formerly idea-ultimate)
+  bluej
+  brightnessctl
   ];
 
   fonts.packages = with pkgs; [
