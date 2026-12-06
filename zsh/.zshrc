@@ -6,6 +6,7 @@ alias ll="eza --color=auto --icons=auto -lah"
 alias home-build="nix run home-manager/master -- switch --flake ~/dotfiles/nixos#henrik -b backup"
 alias rebuild="sudo nixos-rebuild switch --flake ~/dotfiles/nixos#nixos"
 alias cd..="cd .."
+[[ "$TERM" == "xterm-kitty" ]] && alias ssh="kitten ssh"
 eval "$(zoxide init zsh)"
 # Set up fzf key bindings and fuzzy completion
 source <(fzf --zsh)
