@@ -229,6 +229,13 @@ systemd.services.greetd.serviceConfig = {
   # Install firefox.
   programs.firefox.enable = true;
 
+  programs.chromium = {
+    enable = true;
+    defaultSearchProviderEnabled = true;
+    defaultSearchProviderSearchURL = "https://duckduckgo.com/?q={searchTerms}";
+    defaultSearchProviderSuggestURL = "https://duckduckgo.com/ac/?q={searchTerms}&type=list";
+  };
+
   programs.localsend = {
     enable = true;
     openFirewall = true;
